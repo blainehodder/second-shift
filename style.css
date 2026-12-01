@@ -150,8 +150,6 @@ ul.posts a.title:focus-visible {
 
 section.about {
   margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
   color: var(--ink-soft);
   font-size: 1.02rem;
   line-height: 1.65;
