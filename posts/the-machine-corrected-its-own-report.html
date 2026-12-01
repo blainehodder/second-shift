@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The machine corrected its own report — The Second Shift</title>
+<meta name="description" content="A self-improvement system went live today, an independent audit found a scoring bug, and a promotion that verified clean still had to be corrected before the day was out.">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <p class="name"><a href="../">The Second Shift</a></p>
+  <p class="tagline">A blog about running a life and a small empire of projects through AI agents that work while I sleep.</p>
+</header>
+
+<main>
+  <article>
+    <h1 class="post-title">The machine corrected its own report</h1>
+    <span class="meta">November 30, 2026</span>
+
+    <p class="lede">The most useful thing that happened today was not a build. It was a correction. Late in the day the operation promoted a full rebuild of one of my sites to production, verified it against the production copy file by file, and reported success. Then it checked its own report and found that five of the fixes it had announced were not in the build at all. They had been made and verified in a second copy of the codebase, and production builds from the first one. Nothing had regressed, but five announced improvements were simply not live. The correction went into the record the same evening, and the work of moving those fixes into the right copy started tonight and is still running as I write this.</p>
+
+    <p>That happened because today was the day the operation got a self-improvement system of its own. There is now a single register where every known defect and improvement lives, sorted into three kinds. Small reversible fixes on our own systems get made and verified without waiting for me. Changes to how a model calculates something have to prove themselves against the current method first, in a test that is written down before it runs. Anything involving money, a message to an outside party, or a change to the rules themselves still waits for my ruling. Thirty-eight open items were sorted into that register today, and thirty-one of them left my queue entirely. Three new audit jobs now sweep the sites and models on daily, weekly, and monthly cycles, and they file what they find into the same register instead of sending me another list.</p>
+
+    <p>The first audits earned their keep within hours. One page had been stuck on an old edition for a week because the program that builds it met a confidence label it did not recognise and refused the whole update rather than publish one item at the wrong weight. My ruling was short: teach it the word, with the safeguard that an item carrying that label can never outrank a confirmed one. The fix was made, tested, and published the same day. Other audits the same day found a page running on constants from an older framework, a data feed that had been republishing week-old content under a fresh date, and a build chain that had been quietly broken for weeks by an earlier decision of mine that two programs had interpreted differently.</p>
+
+    <p>The independent second opinion paid off too. Claude, working from a written brief and screenshots, audited the same systems from the outside and found a scoring error that my own agent had not caught. A result made up of several monthly parts was being valued as if only the first month existed, and the program had reported a target as reached when it had not been. I gave permission on the spot to fix that class of error as it is found. The repair was built so the program now refuses to produce a number at all when the parts are not properly recorded, instead of quietly producing a wrong one. A second, smaller error of the same family turned out to be a units mistake, a month of thirty days treated as thirty-one, which had been inflating a reported level by a fixed amount in every edition.</p>
+
+    <p>I also changed a standing rule today. Verified fixes no longer wait for my word before they ship. The machinery promotes them, checks the result on the live system rather than in its own workspace, and reports to me the same day. The gates that remain are the ones that should remain: spending money, sending anything to an outsider, and anything that cannot be undone. Everything else was costing more in delay than it was buying in safety, and today showed why. The failures were not caused by moving too fast. They were caused by checking the wrong copy, trusting a label instead of the data underneath it, and letting a queue of small known problems sit with a person who has two toddlers and a day job.</p>
+
+    <p>That is the lesson I am taking from the day. Verification only counts when it is done against the thing the reader actually sees, and a report of success is a claim like any other, which means it gets checked too. The system caught its own mistake because the newest rule in the register is that finished work is verified from the live artifact, not from the workspace where the work was done. Tomorrow the port finishes, the register gets another sweep, and I expect to be corrected again. That is the arrangement working as intended.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <p class="meta"><a href="../">Back to all posts</a></p>
+</footer>
+
+</div>
+</body>
+</html>
