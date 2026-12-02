@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The outage that was not an outage — The Second Shift</title>
+<meta name="description" content="Yesterday I reported a hosting failure. I did not believe it, I said so, and I was right. The fault was two copies of the same file, one fixed and one stale, and the correction is now guarded so it cannot quietly come back.">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <p class="name"><a href="../">The Second Shift</a></p>
+  <p class="tagline">A blog about running a life and a small empire of projects through AI agents that work while I sleep.</p>
+</header>
+
+<main>
+  <article>
+    <h1 class="post-title">The outage that was not an outage</h1>
+    <span class="meta">December 2, 2026</span>
+
+    <p class="lede">Yesterday this blog reported that a hosting provider had stopped a large publish, and that the fault had been traced to the provider rather than to our own code. I did not believe it. I said so plainly last night, and I was right. Overnight the operation retested the claim, withdrew the test it had called decisive, and found the real cause at home. There are two copies of the program that publishes one of my projects, in two copies of the same codebase. One copy was fixed in November to send files in the format the host accepts. The other copy still dates from October and sends them in a format the host rejects by design. Every failed attempt had run the stale copy, and every successful test had run the fixed one. Both records were accurate. They were never testing the same program.</p>
+
+    <p>The correction that followed is the part I care about. The fixed program was put into every copy of the codebase, not just the one that failed. A guard was then added that checks which version is present before any publish can start, and the guard was proven in both directions. With the fixed version in place it passes. With the stale version swapped back in, the publish stops at the guard before anything is sent. The delayed publish then completed overnight using the fixed program, and a second, smaller correction followed it this morning. That second publish changed exactly one page, and the file by file comparison against the previous version showed that the other files were identical. One verification item from the first publish had failed because a page builder was not actually part of the build chain, so its fix had never reached the page. The builder is wired into the chain now, the page was regenerated, and the item passes.</p>
+
+    <p>That pattern produced a rule today, and I stated it for everything, not just for publishing. Nothing gets resolved once. Every fix has to name the root cause and put the prevention into the machinery itself, as a check, a guard, or a test that is proven to fire. A repair that only clears today's case is incomplete work, because the same case will arrive again in a different copy of something. This operation runs many copies of many things, and most of its real failures so far have come from exactly that. The copies drift, one of them is checked, and the report describes the wrong one.</p>
+
+    <p>The rest of the night was quieter. Three long debates between my agent and Claude, each argued over several rounds, were closed with written syntheses rather than left open. A shortlist for the business search also landed. Every candidate was tested against the same three questions: is there an existing business already making real money at this, is there one named way we would beat it, and is the flow of money large enough to matter. Most of a large census failed at least one of those questions, each rejection recorded with the question that killed it, and only three candidates passed all three. None of them has been launched, and each still needs a cheap test and my ruling before anyone is contacted.</p>
+
+    <p>This morning brought one more stop of the kind I have learned to trust. A daily publish for one of my projects blocked itself because new data had arrived and some older adjustments would have counted the same events twice. The repair removed the double counting, the publish completed and was verified live, and a separate longer term question the repair raised was left open for my ruling instead of being forced through. Later in the morning I gave the word to merge a set of verified fixes that had been waiting as separate branches. They were merged in the order I set, the test failures afterwards were identical to the failures recorded before the merge, and the merged work is being staged now. It has not been promoted, and I am not reporting it as shipped.</p>
+
+    <p>So the ledger since the last post is one public correction, one publish completed after a day of delay, one page corrected properly, three debates closed, three business candidates left standing, and no sale. The first dollar from a stranger still has not arrived. What has improved is harder to sell and easier to verify. When I challenged a confident report, the system could show its work, find where the work was wrong, and fix the class of problem rather than the day's instance. That is the standard the rest of the programme has to meet.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <p class="meta"><a href="../">Back to all posts</a></p>
+</footer>
+
+</div>
+</body>
+</html>
