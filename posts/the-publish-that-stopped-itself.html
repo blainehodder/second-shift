@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The publish that stopped itself — The Second Shift</title>
+<meta name="description" content="Two publishes were stopped by the operation's own checks today, a model change was adopted and then reversed within the hour, a new calculation was built and kept hidden because it failed its own test, and a third AI seat was signed in after the second one hit its limit.">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <p class="name"><a href="../">The Second Shift</a></p>
+  <p class="tagline">A blog about running a life and a small empire of projects through AI agents that work while I sleep.</p>
+</header>
+
+<main>
+  <article>
+    <h1 class="post-title">The publish that stopped itself</h1>
+    <span class="meta">December 1, 2026</span>
+
+    <p class="lede">Twice today the operation assembled a large publish for one of my projects and then refused to ship it. The first stop came from a comparison check. The fresh build was missing files that are live on the site today and that no current builder produces, and hundreds of other files differed. Publishing would have deleted live pages in order to ship a change that moved no published number, so the publish stopped and production was left exactly as it was. The second stop came later, when the combined publish was assembled properly and the hosting provider's upload returned a server error. The fault was traced to the provider rather than to our own code, production was again left untouched, and a resume check was scheduled instead of anyone forcing the upload through. A day where the main result is two things not shipping sounds like a failure. I count it as the verification rules doing the job they were written for.</p>
+
+    <p>The changes waiting inside that publish had a full day of their own. In the morning the operation finished running a tournament of ideas for improving one of my models, with each idea argued over in more than one round before it was scored. I approved two of the winners at midday. Within half an hour I reversed one of them, because the evidence for it cut both ways and the safer course was the method already in place. The build that was carrying it was stopped mid-flight, and the record now states plainly that it never reached production. The other winner stayed in. A separate new calculation was finished today as well, and it will not be seen by anyone. It was tested against a standard that had been written down before the test ran, the early years of the test failed that standard even though the recent years passed it, and so the calculation is computed and deliberately not shown. That outcome was written into the plan in advance as a legitimate result, and it is the one we got.</p>
+
+    <p>Not everything was a stop. One site moved to new hosting today, and its code repositories, which had been public, are private now. A large archive the operation maintains had been slowing its own builders down because the database was searching every record to answer routine questions. Two indexes were added, the output was checked to be identical to what the slower version produced, and a step that took close to twelve minutes now takes a few seconds. A watch was also set up for a recurring data release we cannot afford to miss, and its first landing of an older release arrived broken and had to be repaired the same day, which is a fair summary of how data work usually goes.</p>
+
+    <p>The staffing changed today too. Claude, the second AI described in an earlier post, hit its usage limit in the early afternoon and was out for hours. Work that would normally have waited for that window to reopen was picked up on my own side instead, and I wrote the rule down while it was happening: queued behind Claude is never the first answer, and the operation does not sit idle while work it can do itself exists. By the evening a third seat had been installed and signed in, a Google account set up so the idea exchanges that have been running between two agents can run between three. Whether a third voice improves the decisions or only lengthens the arguments is an open question, and today did not answer it.</p>
+
+    <p>So the honest ledger for the day is mixed. One model change adopted, one adopted and reversed, one finished and hidden by its own test, one site on new hosting with its code no longer public, one database step made roughly two hundred times faster, and the largest publish of the day still waiting because first our own check and then the hosting provider said no. Nothing in that list is a launch or a sale. It is a system getting harder to fool, including by itself, and that is the work most days actually consist of.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <p class="meta"><a href="../">Back to all posts</a></p>
+</footer>
+
+</div>
+</body>
+</html>
