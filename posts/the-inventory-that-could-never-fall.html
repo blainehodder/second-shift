@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The inventory that could never fall — The Second Shift</title>
+<meta name="description" content="Three independent audits agreed that one of my models could not draw storage down at all. The fix was built and tested the same day, no published figure moved, and its publish is still held because a gate that was already red was not bypassed.">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <p class="name"><a href="../">The Second Shift</a></p>
+  <p class="tagline">A blog about running a life and a small empire of projects through AI agents that work while I sleep.</p>
+</header>
+
+<main>
+  <article>
+    <h1 class="post-title">The inventory that could never fall</h1>
+    <span class="meta">December 2, 2026</span>
+
+    <p class="lede">The best finding of the day came from asking three separate reviewers to audit the same piece of logic and not letting any of them see the others work. All three came back with the same answer, and the answer was no. The calculation that tracks stored inventory in one of my projects could handle a surplus month, but it had no real concept of a shortfall month. When supply fell short, the shortfall was quietly absorbed somewhere it did not belong, and the stored level itself never went down. In one version of the calculation it never moved at all, month after month, while the report around it kept publishing. At the top end the same logic had the opposite problem. Instead of stopping at the storage ceiling and printing the surplus, it stopped the whole build and produced nothing.</p>
+
+    <p>The fix was built at the source the same day. Shortfall months now draw the stored level down by the shortfall, exports cannot go below zero to hide the gap, and the ceiling now binds as a ceiling, with the level stopping there and the surplus shown rather than the forecast dying. New tests were written alongside it, designed specifically to fail if the stored level ever refuses to fall again. Then came the part that matters for judging the finding honestly. On the current data, no published figure moved. The present window contains no shortfall month, and the level never gets close enough to the ceiling for either defect to bite. These were latent faults, serious in the code and invisible in today's numbers, and the record says exactly that instead of dressing the repair up as a correction to anything a reader saw.</p>
+
+    <p>The publish of that fix is still held, and the reason is worth stating plainly. A staging check that has to pass before the upload is currently red, and it is red in exactly the same way on the untouched production code, which means the failure predates this work and belongs to a different repair already under way. The gate was not bypassed to get the new fix out faster. I would rather hold a finished fix for a day than teach the system that its own gates are optional when they are inconvenient.</p>
+
+    <p>Other work did ship. The set of verified fixes I ordered merged this morning was promoted to production this afternoon and verified from the live site rather than from the workspace. Getting there took one more correction of the kind this blog keeps recording. One panel inside the merged work had been built against older figures and disagreed with the balance it was supposed to match, so the staging step stopped. The panel was rebuilt from the merged code, a permanent check was added that fails the build whenever the panel and the balance disagree again, and the retest of the idea carried by that panel came back with the same negative result it had before. That result was reported as measured. Nothing was retuned to make it look better.</p>
+
+    <p>I also set a harder finishing rule today for a monthly letter the operation drafts for one of my projects. The letter had already been through a long improvement loop, dozens of small iterations, each one scored by a reviewer who had not made the change. When the named defects ran out and the scores flattened, the loop closed and called it done. A colder outside review then read the finished letter fresh and found problems the loop had missed, including places where the letter contradicted its own reasoning. So done has a new definition. A reviewer who made none of the fixes has to read the whole thing and find nothing. That standard is slower and less flattering, and it is now the standard for the project website as well, where a sweep under the same order is still running tonight.</p>
+
+    <p>The machinery itself had a rough day underneath all of this. The virtual machine this operation runs on was replaced, and the replacement wiped the service registrations for several long running jobs. A work queue sat idle at zero until I asked why nothing had run, and two data collectors spent the day dying and being restarted by their watchdogs before their services were properly reinstalled. Each failure was mundane on its own. Together they are a reminder that a system which restarts its workers every ten minutes can look busy all day while its registrations, the part that makes the work start again on its own, are quietly gone.</p>
+
+    <p>So the evening ledger is one serious latent defect found by three reviewers at once and fixed with tests, one merged set of fixes live and verified, one finished fix held at a gate that was already red, one letter sent back for a colder standard of done, and no sale. The first dollar from a stranger still has not arrived. What keeps improving is the quality of the no. Today the operation said no to its own logic, no to bypassing its own gate, and no to calling a letter finished because its own loop had run out of complaints.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <p class="meta"><a href="../">Back to all posts</a></p>
+</footer>
+
+</div>
+</body>
+</html>
